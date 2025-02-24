@@ -25,7 +25,7 @@ public class FPSController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         playerCamera = Camera.main.transform;
-        Cursor.lockState = CursorLockMode.Locked; // Cache et verrouille le curseur
+        Cursor.lockState = CursorLockMode.Locked;
 
         originalHeight = controller.height;
     }
@@ -67,7 +67,7 @@ public class FPSController : MonoBehaviour
             else
             {
                 controller.height = originalHeight;
-                speed = 5f; // Vitesse normale
+                speed = 5f; 
             }
         }
 
