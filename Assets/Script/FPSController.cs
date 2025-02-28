@@ -5,15 +5,20 @@ using UnityEngine;
 public class FPSController : MonoBehaviour
 {
     public float speed = 5f;
+    public float sprintSpeed = 8f;
     public float sensitivity = 2f;
     public float jumpForce = 5f;
     public float gravity = 9.81f;
+    public float maxStamina = 5f;
+    public float staminaRecoveryRate = 1f;
 
     private CharacterController controller;
     private Transform playerCamera;
     private float rotationX = 0f;
     private Vector3 velocity;
     private bool isGrounded;
+    private float currentStamina;
+    private bool isSprinting;
 
     // Accroupissement
     private float originalHeight;
@@ -28,6 +33,7 @@ public class FPSController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
 
         originalHeight = controller.height;
+        currentStamina = maxStamina;
     }
 
     void Update()
@@ -43,6 +49,24 @@ public class FPSController : MonoBehaviour
         float moveX = Input.GetAxis("Horizontal") * speed;
         float moveZ = Input.GetAxis("Vertical") * speed;
         Vector3 move = transform.right * moveX + transform.forward * moveZ;
+
+        // Gestion du sprint
+        if (Input.GetKey(KeyCode.LeftShift) && currentStamina > 0)
+        {
+            isSprinting = true;
+            speed = sprintSpeed;
+            currentStamina -= Time.deltaTime;
+        }
+        else
+        {
+            isSprinting = false;
+            speed = isCrouching ? crouchSpeed : 5f;
+            if (currentStamina < maxStamina)
+            {
+                currentStamina += staminaRecoveryRate * Time.deltaTime;
+            }
+        }
+
         controller.Move(move * Time.deltaTime);
 
         // Gestion du saut
