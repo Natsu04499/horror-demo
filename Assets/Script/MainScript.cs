@@ -9,6 +9,11 @@ public class MainScript : MonoBehaviour
        SceneManager.LoadScene(1);
    }    
 
+    public void Restart()
+   {
+       SceneManager.LoadScene(2);
+   }    
+
    public void ExitGame()
    {
        Application.Quit();

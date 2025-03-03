@@ -2,14 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SceneManagement;
 
 public class EnemyAI : MonoBehaviour
 {
-    public Transform[] patrolPoints;  // Points de patrouille
-    public float detectionRange = 10f; // Distance de détection
-    public float chaseSpeed = 5f;  // Vitesse en poursuite
-    public float patrolSpeed = 2f; // Vitesse normale
-    public Transform player;  // Référence au joueur
+    public Transform[] patrolPoints;
+    private float detectionRange = 20f;
+    private float chaseSpeed = 5f;
+    private float patrolSpeed = 2f;
+    public Transform player;
     private NavMeshAgent agent;
     private int currentPoint = 0;
     private bool chasing = false;
@@ -78,6 +79,14 @@ public class EnemyAI : MonoBehaviour
             chasing = false;
             agent.speed = patrolSpeed;
             MoveToNextPoint();
+        }
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            SceneManager.LoadScene("GameOver");
         }
     }
 }

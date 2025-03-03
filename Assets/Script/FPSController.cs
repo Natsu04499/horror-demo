@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class FPSController : MonoBehaviour
 {
-    public float speed = 5f;
-    public float sprintSpeed = 8f;
-    public float sensitivity = 2f;
-    public float jumpForce = 5f;
-    public float gravity = 9.81f;
-    public float maxStamina = 5f;
-    public float staminaRecoveryRate = 1f;
+    private float speed = 10.06f;
+    private float sprintSpeed = 15.2f;
+    private float sensitivity = 2f;
+    private float jumpForce = 2f;
+    private float gravity = 50f;
+    private float maxStamina = 3f;
+    private float staminaRecoveryRate = 1f;
 
     private CharacterController controller;
     private Transform playerCamera;
@@ -22,8 +22,8 @@ public class FPSController : MonoBehaviour
 
     // Accroupissement
     private float originalHeight;
-    public float crouchHeight = 1f;
-    public float crouchSpeed = 2.5f;
+    private float crouchHeight = 1f;
+    private float crouchSpeed = 2.5f;
     private bool isCrouching = false;
 
     void Start()
