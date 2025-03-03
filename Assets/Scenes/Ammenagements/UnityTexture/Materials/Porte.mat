@@ -160,7 +160,7 @@ Material:
     - _Surface: 0
     - _TextureFilterMode: 0
     - _UVAnimationMode: 0
-    - _VertJitter: 0.134
+    - _VertJitter: 0.95
     - _VertexColorBlendMode: 0
     - _VertexColorMode: 0
     - _WorkflowMode: 1
