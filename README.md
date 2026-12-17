@@ -12,5 +12,8 @@ Game Artist, Game Designer
 ## Leakhena HY
 Game Artist, Game Designer
 
+## Maryne 
+Level Designer
+
 ## Rayan ECHRIF
 Développement, intégration Unity
